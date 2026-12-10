@@ -16,7 +16,7 @@ export function AddToCart({ disabled }: { disabled?: boolean }) {
   return (
     <button
       type="button"
-      className="btn-lego btn-yellow w-full md:w-auto"
+      className="btn-lego btn-yellow w-full sm:w-auto"
       disabled={disabled}
       onClick={handleClick}
     >

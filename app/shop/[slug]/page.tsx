@@ -26,16 +26,16 @@ export default async function ProductPage({ params }: Props) {
   const category = categories.find((c) => c.id === product.category);
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-14">
+    <div className="mx-auto max-w-6xl px-5 py-8 md:py-14">
       <nav className="text-sm text-lego-ink/60">
         <Link href="/shop" className="hover:text-lego-red">فروشگاه</Link>
         <span className="mx-2">/</span>
         <span>{category?.label}</span>
       </nav>
 
-      <div className="mt-8 grid gap-12 md:grid-cols-2">
+      <div className="mt-6 grid gap-10 md:mt-8 md:grid-cols-2 md:gap-12">
         <Reveal>
-          <div className="stud-bg group flex h-[460px] items-end justify-center rounded-[2rem] border-2 border-lego-ink/5 pb-14">
+          <div className="stud-bg group flex h-[340px] items-end justify-center rounded-[2rem] border-2 border-lego-ink/5 pb-12 md:h-[460px] md:pb-14">
             <ProductArt colors={product.colors} className="scale-125" />
           </div>
         </Reveal>
@@ -44,8 +44,8 @@ export default async function ProductPage({ params }: Props) {
           <span className="text-sm font-extrabold" style={{ color: category?.color }}>
             {category?.label}
           </span>
-          <h1 className="mt-2 text-4xl leading-tight font-black">{product.name}</h1>
-          <p className="mt-5 text-lg leading-9 text-lego-ink/70">{product.description}</p>
+          <h1 className="mt-2 text-3xl leading-tight font-black md:text-4xl">{product.name}</h1>
+          <p className="mt-5 text-base leading-8 text-lego-ink/70 md:text-lg md:leading-9">{product.description}</p>
 
           <dl className="mt-8 grid grid-cols-3 gap-3">
             <div className="rounded-2xl bg-white p-4 shadow-sm">

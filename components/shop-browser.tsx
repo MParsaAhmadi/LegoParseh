@@ -37,8 +37,9 @@ export function ShopBrowser({ initialCategory }: { initialCategory?: string }) {
 
   return (
     <div>
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap gap-2">
+      <div className="flex flex-col gap-4">
+        {/* Category chips: horizontal scroll on mobile, wrap on desktop */}
+        <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:px-0">
           <Chip active={active === "all"} onClick={() => setActive("all")}>
             همه
           </Chip>
@@ -49,18 +50,18 @@ export function ShopBrowser({ initialCategory }: { initialCategory?: string }) {
           ))}
         </div>
 
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-col gap-3 sm:flex-row">
           <input
             type="search"
             placeholder="جستجوی ست..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="min-w-56 rounded-2xl border-2 border-lego-ink/10 bg-white px-4 py-2.5 outline-none transition focus:border-lego-blue"
+            className="w-full rounded-2xl border-2 border-lego-ink/10 bg-white px-4 py-3 outline-none transition focus:border-lego-blue sm:flex-1"
           />
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as Sort)}
-            className="rounded-2xl border-2 border-lego-ink/10 bg-white px-4 py-2.5 outline-none focus:border-lego-blue"
+            className="w-full rounded-2xl border-2 border-lego-ink/10 bg-white px-4 py-3 outline-none focus:border-lego-blue sm:w-64"
           >
             <option value="default">مرتب‌سازی: پیش‌فرض</option>
             <option value="price-asc">ارزان‌ترین</option>
@@ -70,9 +71,9 @@ export function ShopBrowser({ initialCategory }: { initialCategory?: string }) {
         </div>
       </div>
 
-      <p className="mt-6 text-sm text-lego-ink/60">{fa(list.length)} ست پیدا شد</p>
+      <p className="mt-6 text-sm font-bold text-lego-ink/60">{fa(list.length)} ست پیدا شد</p>
 
-      <motion.div layout className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <motion.div layout className="mt-5 grid gap-5 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
         <AnimatePresence mode="popLayout" initial={false}>
           {list.map((p) => (
             <motion.div
@@ -113,8 +114,10 @@ function Chip({
     <button
       type="button"
       onClick={onClick}
-      className={`rounded-full border-2 px-4 py-2 text-sm font-bold transition ${
-        active ? "border-lego-ink bg-lego-ink text-white" : "border-transparent bg-white hover:border-lego-ink/20"
+      className={`shrink-0 rounded-full border-2 px-4 py-2 text-sm font-bold transition ${
+        active
+          ? "border-lego-ink bg-lego-ink text-white"
+          : "border-transparent bg-white shadow-sm hover:border-lego-ink/20"
       }`}
       style={!active && color ? { boxShadow: `inset 0 -3px 0 ${color}` } : undefined}
     >

@@ -117,3 +117,29 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Mobile & polish helpers ---------- */
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Infinite ticker: content is duplicated, so -50% is a seamless loop */
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.ticker {
+  animation: ticker 32s linear infinite;
+}
+
+/* Subtle diagonal stud texture for dark sections */
+.stud-dark {
+  background-color: var(--color-lego-ink);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.06) 3px, transparent 4px);
+  background-size: 28px 28px;
+}
