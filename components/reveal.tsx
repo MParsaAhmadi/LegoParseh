@@ -1,8 +1,9 @@
-"use client";
+import type { CSSProperties } from "react";
 
-import { motion } from "framer-motion";
-
-/** Fades and slides its children in when they scroll into view. */
+/**
+ * Fades and slides its children in as they enter the viewport.
+ * Pure CSS, so content is never hidden if JavaScript fails to load.
+ */
 export function Reveal({
   children,
   delay = 0,
@@ -13,14 +14,11 @@ export function Reveal({
   className?: string;
 }) {
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+    <div
+      className={`reveal ${className ?? ""}`}
+      style={{ "--delay": `${delay}s` } as CSSProperties}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

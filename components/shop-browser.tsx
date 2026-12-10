@@ -73,7 +73,7 @@ export function ShopBrowser({ initialCategory }: { initialCategory?: string }) {
       <p className="mt-6 text-sm text-lego-ink/60">{fa(list.length)} ست پیدا شد</p>
 
       <motion.div layout className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout">
+        <AnimatePresence mode="popLayout" initial={false}>
           {list.map((p) => (
             <motion.div
               key={p.slug}
