@@ -23,6 +23,7 @@ export const categories: Category[] = [
 export type Product = {
   slug: string;
   name: string;
+  image?: string; // public path; products without an image use a brick illustration
   category: CategoryId;
   price: number; // تومان
   pieces: number;
@@ -38,6 +39,7 @@ export type Product = {
 export const products: Product[] = [
   {
     slug: "fire-station",
+    image: "/images/products/fire-station.jpg",
     name: "ایستگاه آتش‌نشانی شهر",
     category: "city",
     price: 890000,
@@ -51,6 +53,7 @@ export const products: Product[] = [
   },
   {
     slug: "city-truck",
+    image: "/images/products/city-truck.jpg",
     name: "کامیون حمل‌ونقل شهری",
     category: "city",
     price: 540000,
@@ -63,6 +66,7 @@ export const products: Product[] = [
   },
   {
     slug: "moon-rocket",
+    image: "/images/products/moon-rocket.jpg",
     name: "موشک ماه‌نورد",
     category: "space",
     price: 1290000,
@@ -77,6 +81,7 @@ export const products: Product[] = [
   },
   {
     slug: "space-station",
+    image: "/images/products/space-station.jpg",
     name: "ایستگاه فضایی مداری",
     category: "space",
     price: 2450000,
@@ -89,6 +94,7 @@ export const products: Product[] = [
   },
   {
     slug: "technic-race-car",
+    image: "/images/products/technic-race-car.jpg",
     name: "ماشین مسابقه‌ی تکنیک",
     category: "technic",
     price: 1100000,
@@ -101,6 +107,7 @@ export const products: Product[] = [
   },
   {
     slug: "technic-crane",
+    image: "/images/products/technic-crane.jpg",
     name: "جرثقیل تکنیک",
     category: "technic",
     price: 3150000,
@@ -114,6 +121,7 @@ export const products: Product[] = [
   },
   {
     slug: "friends-cafe",
+    image: "/images/products/friends-cafe.jpg",
     name: "کافه‌ی دوستی",
     category: "friends",
     price: 680000,
@@ -126,6 +134,7 @@ export const products: Product[] = [
   },
   {
     slug: "beach-house",
+    image: "/images/products/beach-house.jpg",
     name: "خانه‌ی ساحلی",
     category: "friends",
     price: 1490000,

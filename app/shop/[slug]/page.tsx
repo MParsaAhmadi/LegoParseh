@@ -1,8 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductArt } from "@/components/brick";
 import { AddToCart } from "@/components/add-to-cart";
-import { Reveal } from "@/components/reveal";
 import { categories, formatPrice, getProduct, products } from "@/lib/products";
 import { fa } from "@/lib/utils";
 
@@ -26,59 +26,63 @@ export default async function ProductPage({ params }: Props) {
   const category = categories.find((c) => c.id === product.category);
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-8 md:py-14">
-      <nav className="text-sm text-lego-ink/60">
-        <Link href="/shop" className="hover:text-lego-red">فروشگاه</Link>
+    <div className="mx-auto max-w-7xl px-5 py-8 md:py-16">
+      <nav className="text-sm font-bold text-lego-muted">
+        <Link href="/shop" className="hover:text-lego-ink">فروشگاه</Link>
         <span className="mx-2">/</span>
         <span>{category?.label}</span>
       </nav>
 
-      <div className="mt-6 grid gap-10 md:mt-8 md:grid-cols-2 md:gap-12">
-        <Reveal>
-          <div className="stud-bg group flex h-[340px] items-end justify-center rounded-[2rem] border-2 border-lego-ink/5 pb-12 md:h-[460px] md:pb-14">
-            <ProductArt colors={product.colors} className="scale-125" />
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.1}>
-          <span className="text-sm font-extrabold" style={{ color: category?.color }}>
-            {category?.label}
-          </span>
-          <h1 className="mt-2 text-3xl leading-tight font-black md:text-4xl">{product.name}</h1>
-          <p className="mt-5 text-base leading-8 text-lego-ink/70 md:text-lg md:leading-9">{product.description}</p>
-
-          <dl className="mt-8 grid grid-cols-3 gap-3">
-            <div className="rounded-2xl bg-white p-4 shadow-sm">
-              <dt className="text-xs text-lego-ink/60">تعداد قطعه</dt>
-              <dd className="mt-1 font-black">{fa(product.pieces)}</dd>
+      <div className="mt-6 grid gap-10 md:grid-cols-2 md:gap-16">
+        <div className="relative aspect-square overflow-hidden rounded-3xl bg-lego-gray">
+          {product.image ? (
+            <Image
+              src={product.image}
+              alt={product.name}
+              fill
+              priority
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover"
+            />
+          ) : (
+            <div className="flex h-full items-end justify-center pb-20">
+              <ProductArt colors={product.colors} className="scale-125" />
             </div>
-            <div className="rounded-2xl bg-white p-4 shadow-sm">
-              <dt className="text-xs text-lego-ink/60">رده‌ی سنی</dt>
-              <dd className="mt-1 font-black">{product.ages}</dd>
-            </div>
-            <div className="rounded-2xl bg-white p-4 shadow-sm">
-              <dt className="text-xs text-lego-ink/60">امتیاز</dt>
-              <dd className="mt-1 font-black text-lego-orange">
-                ★ {fa(product.rating, { minimumFractionDigits: 1 })}
-              </dd>
-            </div>
-          </dl>
+          )}
+        </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-            <span className="text-3xl font-black">{formatPrice(product.price)}</span>
-            <span
-              className={`rounded-full px-3 py-1 text-sm font-bold ${
-                product.inStock ? "bg-green-100 text-lego-green" : "bg-lego-ink/10 text-lego-ink/60"
-              }`}
-            >
+        <div className="md:py-4">
+          <p className="text-sm font-extrabold text-lego-red">{category?.label}</p>
+          <h1 className="mt-2 text-4xl leading-tight font-black tracking-tight md:text-5xl">{product.name}</h1>
+          <p className="mt-3 text-sm font-bold">
+            <span className="text-lego-orange">★ {fa(product.rating, { minimumFractionDigits: 1 })}</span>
+            <span className="mx-2 text-lego-muted">·</span>
+            <span className={product.inStock ? "text-lego-green" : "text-lego-muted"}>
               {product.inStock ? "موجود در فروشگاه" : "ناموجود"}
             </span>
-          </div>
+          </p>
 
-          <div className="mt-8">
+          <p className="mt-6 text-3xl font-black">{formatPrice(product.price)}</p>
+
+          <div className="mt-6">
             <AddToCart disabled={!product.inStock} />
           </div>
-        </Reveal>
+
+          <p className="mt-8 text-lg leading-8 text-lego-muted">{product.description}</p>
+
+          <dl className="mt-8 divide-y divide-black/10 border-y border-black/10">
+            {[
+              ["تعداد قطعه", fa(product.pieces)],
+              ["رده‌ی سنی", product.ages],
+              ["دسته", category?.label ?? ""],
+            ].map(([k, v]) => (
+              <div key={k} className="flex items-center justify-between py-4">
+                <dt className="font-bold text-lego-muted">{k}</dt>
+                <dd className="font-extrabold">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </div>
   );

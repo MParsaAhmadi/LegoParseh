@@ -44,7 +44,7 @@ export function ShopBrowser({ initialCategory }: { initialCategory?: string }) {
             همه
           </Chip>
           {categories.map((c) => (
-            <Chip key={c.id} active={active === c.id} onClick={() => setActive(c.id)} color={c.color}>
+            <Chip key={c.id} active={active === c.id} onClick={() => setActive(c.id)}>
               {c.label}
             </Chip>
           ))}
@@ -56,12 +56,12 @@ export function ShopBrowser({ initialCategory }: { initialCategory?: string }) {
             placeholder="جستجوی ست..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full rounded-2xl border-2 border-lego-ink/10 bg-white px-4 py-3 outline-none transition focus:border-lego-blue sm:flex-1"
+            className="w-full rounded-full border-2 border-transparent bg-lego-gray px-5 py-3 outline-none transition focus:border-lego-ink sm:flex-1"
           />
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as Sort)}
-            className="w-full rounded-2xl border-2 border-lego-ink/10 bg-white px-4 py-3 outline-none focus:border-lego-blue sm:w-64"
+            className="w-full rounded-full border-2 border-transparent bg-lego-gray px-5 py-3 outline-none focus:border-lego-ink sm:w-64"
           >
             <option value="default">مرتب‌سازی: پیش‌فرض</option>
             <option value="price-asc">ارزان‌ترین</option>
@@ -73,7 +73,7 @@ export function ShopBrowser({ initialCategory }: { initialCategory?: string }) {
 
       <p className="mt-6 text-sm font-bold text-lego-ink/60">{fa(list.length)} ست پیدا شد</p>
 
-      <motion.div layout className="mt-5 grid gap-5 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
+      <motion.div layout className="mt-6 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-6">
         <AnimatePresence mode="popLayout" initial={false}>
           {list.map((p) => (
             <motion.div
@@ -103,7 +103,6 @@ function Chip({
   active,
   onClick,
   children,
-  color,
 }: {
   active: boolean;
   onClick: () => void;
@@ -114,12 +113,9 @@ function Chip({
     <button
       type="button"
       onClick={onClick}
-      className={`shrink-0 rounded-full border-2 px-4 py-2 text-sm font-bold transition ${
-        active
-          ? "border-lego-ink bg-lego-ink text-white"
-          : "border-transparent bg-white shadow-sm hover:border-lego-ink/20"
+      className={`shrink-0 rounded-full px-5 py-2.5 text-sm font-bold transition ${
+        active ? "bg-lego-ink text-white" : "bg-lego-gray text-lego-ink hover:bg-black/10"
       }`}
-      style={!active && color ? { boxShadow: `inset 0 -3px 0 ${color}` } : undefined}
     >
       {children}
     </button>

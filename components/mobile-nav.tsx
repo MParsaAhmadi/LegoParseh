@@ -33,16 +33,16 @@ const items = [
   },
 ];
 
-/** Thumb-friendly bottom navigation, shown on small screens only. */
+/** Bottom navigation for small screens. */
 export function MobileNav() {
   const pathname = usePathname();
 
   return (
     <nav
       aria-label="منوی اصلی"
-      className="fixed inset-x-3 bottom-3 z-50 rounded-3xl border border-lego-ink/10 bg-white/95 p-2 shadow-2xl backdrop-blur md:hidden"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-black/10 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
     >
-      <ul className="grid grid-cols-3 gap-1">
+      <ul className="grid grid-cols-3">
         {items.map((item) => {
           const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
           return (
@@ -50,13 +50,13 @@ export function MobileNav() {
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center gap-1 rounded-2xl py-2.5 text-xs font-bold transition ${
-                  active ? "bg-lego-ink text-white" : "text-lego-ink/60 active:bg-lego-ink/5"
+                className={`flex flex-col items-center gap-1 py-3 text-xs font-bold transition ${
+                  active ? "text-lego-red" : "text-lego-ink/60"
                 }`}
               >
                 <svg
                   viewBox="0 0 24 24"
-                  className="size-5"
+                  className="size-6"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth={2}

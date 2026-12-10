@@ -3,19 +3,18 @@ const items = [
   "ست‌های اورجینال",
   "مشاوره‌ی انتخاب ست",
   "بسته‌بندی هدیه",
-  "ساخت با هم",
   "ست‌های تازه هر هفته",
 ];
 
-/** Infinite horizontal marquee of perks. */
+/** Promo bar with an infinite horizontal marquee. */
 export function Ticker() {
   const row = [...items, ...items];
   return (
-    <div className="stud-dark overflow-hidden py-4 text-white" aria-hidden>
-      <div className="ticker flex w-max text-lg font-extrabold whitespace-nowrap">
+    <div className="overflow-hidden bg-lego-ink py-2.5 text-sm font-bold text-white" aria-hidden>
+      <div className="ticker flex w-max whitespace-nowrap">
         {row.map((text, i) => (
-          <span key={i} className="flex items-center gap-4 pe-10">
-            <span className="size-3 rounded-full bg-lego-yellow shadow-[inset_0_-2px_0_rgba(0,0,0,.25)]" />
+          <span key={i} className="flex items-center gap-3 pe-12">
+            <span className="size-2 rounded-full bg-lego-yellow" />
             {text}
           </span>
         ))}

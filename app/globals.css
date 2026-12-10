@@ -2,105 +2,99 @@
 
 @theme {
   --font-sans: "Vazirmatn Variable", Vazirmatn, system-ui, sans-serif;
-  --color-lego-red: #e3000b;
-  --color-lego-yellow: #ffd500;
-  --color-lego-blue: #006cb7;
-  --color-lego-green: #00963f;
-  --color-lego-orange: #ff8c1a;
-  --color-lego-ink: #1b1b1f;
-  --color-lego-paper: #f6f3ec;
+  --color-lego-red: #d01012;
+  --color-lego-yellow: #ffcf00;
+  --color-lego-blue: #0055bf;
+  --color-lego-green: #237841;
+  --color-lego-orange: #fe8a18;
+  --color-lego-ink: #1b1b1b;
+  --color-lego-gray: #f3f3f3;
+  --color-lego-muted: #6b6b6b;
 }
 
 @layer base {
   body {
-    @apply bg-lego-paper text-lego-ink antialiased;
+    @apply bg-white text-lego-ink antialiased;
   }
 }
 
-/* Background with subtle LEGO studs */
-.stud-bg {
-  background-color: var(--color-lego-paper);
-  background-image: radial-gradient(circle, rgba(27, 27, 31, 0.09) 3px, transparent 4px);
-  background-size: 28px 28px;
-}
-
-/* Chunky 3D "press me" buttons */
+/* ---------- Buttons: flat pill shapes ---------- */
 .btn-lego {
-  --btn-bg: #e3000b;
-  --btn-fg: #ffffff;
-  --btn-edge: #9a0008;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 1rem;
-  padding: 0.85rem 1.6rem;
+  border-radius: 9999px;
+  border: 2px solid #1b1b1b;
+  padding: 0.85rem 1.75rem;
   font-weight: 800;
-  background: var(--btn-bg);
-  color: var(--btn-fg);
-  box-shadow: 0 6px 0 0 var(--btn-edge);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  background: #1b1b1b;
+  color: #ffffff;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
   cursor: pointer;
 }
 .btn-lego:hover {
-  transform: translateY(2px);
-  box-shadow: 0 4px 0 0 var(--btn-edge);
+  background: #d01012;
+  border-color: #d01012;
 }
 .btn-lego:active {
-  transform: translateY(6px);
-  box-shadow: 0 0 0 0 var(--btn-edge);
+  transform: scale(0.97);
 }
 .btn-lego:disabled {
   opacity: 0.4;
   pointer-events: none;
 }
 .btn-yellow {
-  --btn-bg: #ffd500;
-  --btn-fg: #1b1b1f;
-  --btn-edge: #b89400;
+  background: #ffcf00;
+  border-color: #ffcf00;
+  color: #1b1b1b;
+}
+.btn-yellow:hover {
+  background: #1b1b1b;
+  border-color: #1b1b1b;
+  color: #ffffff;
 }
 .btn-ghost {
-  --btn-bg: #ffffff;
-  --btn-fg: #1b1b1f;
-  --btn-edge: #d6d1c4;
+  background: transparent;
+  color: #1b1b1b;
+  border-color: #1b1b1b;
+}
+.btn-ghost:hover {
+  background: #1b1b1b;
+  color: #ffffff;
+  border-color: #1b1b1b;
+}
+
+/* ---------- Helpers ---------- */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Infinite promo ticker: content is duplicated, so -50% is a seamless loop */
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker {
+  animation: ticker 32s linear infinite;
 }
 
 /* ---------- Entrance animations (pure CSS: content is visible without JS) ---------- */
-
 @keyframes rise {
   from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: none; }
 }
-
-@keyframes drop {
-  0% { opacity: 0; transform: translateY(-340px) rotate(var(--tilt, 0deg)); }
-  60% { opacity: 1; transform: translateY(6px) rotate(0deg); }
-  80% { transform: translateY(-3px); }
-  100% { opacity: 1; transform: none; }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
 .anim-rise {
   animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
-}
-
-.anim-drop {
-  animation: drop 1s cubic-bezier(0.3, 0.6, 0.4, 1) var(--delay, 0s) both;
-}
-
-.anim-float {
-  animation: float 4s ease-in-out 2.5s infinite;
 }
 
 /* Scroll-linked reveal where supported; otherwise content is simply visible. */
 .reveal {
   animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
 }
-
 @supports (animation-timeline: view()) {
   .reveal {
     animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -116,30 +110,4 @@
     animation: none !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* ---------- Mobile & polish helpers ---------- */
-
-.no-scrollbar {
-  scrollbar-width: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-/* Infinite ticker: content is duplicated, so -50% is a seamless loop */
-@keyframes ticker {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.ticker {
-  animation: ticker 32s linear infinite;
-}
-
-/* Subtle diagonal stud texture for dark sections */
-.stud-dark {
-  background-color: var(--color-lego-ink);
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.06) 3px, transparent 4px);
-  background-size: 28px 28px;
 }

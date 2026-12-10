@@ -1,20 +1,14 @@
 import { cn } from "@/lib/utils";
 
+/** Simple brick-stud mark: four studs on a dark tile. */
 export function Logo({ className }: { className?: string }) {
   return (
     <span
       aria-hidden
-      className={cn(
-        "grid shrink-0 grid-cols-2 gap-[3px] rounded-xl bg-lego-ink p-1.5",
-        className,
-      )}
+      className={cn("grid shrink-0 grid-cols-2 gap-[3px] rounded-lg bg-lego-ink p-1.5", className)}
     >
-      {["#e3000b", "#ffd500", "#006cb7", "#00963f"].map((c) => (
-        <span
-          key={c}
-          className="size-3 rounded-full"
-          style={{ background: c, boxShadow: "inset 0 -2px 0 rgba(0,0,0,.25)" }}
-        />
+      {["#d01012", "#ffcf00", "#0055bf", "#237841"].map((c) => (
+        <span key={c} className="size-2.5 rounded-full" style={{ background: c }} />
       ))}
     </span>
   );
