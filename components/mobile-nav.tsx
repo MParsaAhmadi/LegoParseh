@@ -23,7 +23,7 @@ const items = [
   },
   {
     href: "/about",
-    label: "درباره",
+    label: "درباره ما",
     icon: (
       <>
         <circle cx="12" cy="12" r="9" />
@@ -33,14 +33,14 @@ const items = [
   },
 ];
 
-/** Minimal bottom navigation for phones. */
+/** Bottom navigation for small screens. */
 export function MobileNav() {
   const pathname = usePathname();
 
   return (
     <nav
       aria-label="منوی اصلی"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-lego-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-black/10 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
     >
       <ul className="grid grid-cols-3">
         {items.map((item) => {
@@ -50,19 +50,16 @@ export function MobileNav() {
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`relative flex flex-col items-center gap-1 py-3 text-[11px] font-semibold transition-colors ${
-                  active ? "text-lego-ink" : "text-lego-muted"
+                className={`flex flex-col items-center gap-1 py-3 text-xs font-bold transition ${
+                  active ? "text-lego-red" : "text-lego-ink/60"
                 }`}
               >
-                {active && (
-                  <span className="absolute top-0 h-0.5 w-8 rounded-full bg-lego-red" />
-                )}
                 <svg
                   viewBox="0 0 24 24"
                   className="size-6"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth={1.8}
+                  strokeWidth={2}
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden

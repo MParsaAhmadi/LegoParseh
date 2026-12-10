@@ -148,7 +148,6 @@ export const products: Product[] = [
   },
   {
     slug: "dragon-temple",
-    image: "/images/products/dragon-temple.jpg",
     name: "معبد اژدها",
     category: "ninjago",
     price: 1950000,
@@ -162,7 +161,6 @@ export const products: Product[] = [
   },
   {
     slug: "ninja-mech",
-    image: "/images/products/ninja-mech.jpg",
     name: "ربات نینجا",
     category: "ninjago",
     price: 420000,
@@ -175,7 +173,6 @@ export const products: Product[] = [
   },
   {
     slug: "creator-3in1",
-    image: "/images/products/creator-3in1.jpg",
     name: "جعبه‌ی خلاقیت ۳ در ۱",
     category: "creator",
     price: 380000,
@@ -188,7 +185,6 @@ export const products: Product[] = [
   },
   {
     slug: "forest-animals",
-    image: "/images/products/forest-animals.jpg",
     name: "حیوانات جنگل",
     category: "creator",
     price: 620000,
