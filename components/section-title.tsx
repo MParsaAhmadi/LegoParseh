@@ -1,21 +1,8 @@
-export function SectionTitle({
-  eyebrow,
-  title,
-  text,
-  light,
-}: {
-  eyebrow?: string;
-  title: string;
-  text?: string;
-  light?: boolean;
-}) {
+export function SectionTitle({ title, text }: { title: string; text?: string }) {
   return (
-    <div className="max-w-2xl">
-      {eyebrow && (
-        <p className={`text-sm font-extrabold ${light ? "text-lego-yellow" : "text-lego-red"}`}>{eyebrow}</p>
-      )}
-      <h2 className="mt-2 text-4xl leading-tight font-black tracking-tight md:text-5xl">{title}</h2>
-      {text && <p className={`mt-4 text-lg leading-8 ${light ? "text-white/70" : "text-lego-muted"}`}>{text}</p>}
+    <div>
+      <h2 className="text-3xl leading-tight font-black tracking-tight md:text-4xl">{title}</h2>
+      {text && <p className="mt-3 max-w-lg leading-7 text-lego-muted">{text}</p>}
     </div>
   );
 }

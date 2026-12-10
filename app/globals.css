@@ -3,13 +3,13 @@
 @theme {
   --font-sans: "Vazirmatn Variable", Vazirmatn, system-ui, sans-serif;
   --color-lego-red: #d01012;
+  --color-lego-ink: #111111;
+  --color-lego-muted: #707070;
+  --color-lego-line: #ececec;
+  --color-lego-gray: #f5f5f5;
   --color-lego-yellow: #ffcf00;
   --color-lego-blue: #0055bf;
   --color-lego-green: #237841;
-  --color-lego-orange: #fe8a18;
-  --color-lego-ink: #1b1b1b;
-  --color-lego-gray: #f3f3f3;
-  --color-lego-muted: #6b6b6b;
 }
 
 @layer base {
@@ -18,51 +18,41 @@
   }
 }
 
-/* ---------- Buttons: flat pill shapes ---------- */
-.btn-lego {
+/* ---------- Buttons ---------- */
+.btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   border-radius: 9999px;
-  border: 2px solid #1b1b1b;
-  padding: 0.85rem 1.75rem;
-  font-weight: 800;
-  background: #1b1b1b;
+  padding: 0.8rem 1.6rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: 1.5px solid #111111;
+  background: #111111;
   color: #ffffff;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
   cursor: pointer;
 }
-.btn-lego:hover {
+.btn:hover {
   background: #d01012;
   border-color: #d01012;
 }
-.btn-lego:active {
+.btn:active {
   transform: scale(0.97);
 }
-.btn-lego:disabled {
-  opacity: 0.4;
+.btn:disabled {
+  opacity: 0.35;
   pointer-events: none;
 }
-.btn-yellow {
-  background: #ffcf00;
-  border-color: #ffcf00;
-  color: #1b1b1b;
-}
-.btn-yellow:hover {
-  background: #1b1b1b;
-  border-color: #1b1b1b;
-  color: #ffffff;
-}
-.btn-ghost {
+.btn-outline {
   background: transparent;
-  color: #1b1b1b;
-  border-color: #1b1b1b;
+  color: #111111;
 }
-.btn-ghost:hover {
-  background: #1b1b1b;
+.btn-outline:hover {
+  background: #111111;
   color: #ffffff;
-  border-color: #1b1b1b;
+  border-color: #111111;
 }
 
 /* ---------- Helpers ---------- */
@@ -73,22 +63,30 @@
   display: none;
 }
 
-/* Infinite promo ticker: content is duplicated, so -50% is a seamless loop */
-@keyframes ticker {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.ticker {
-  animation: ticker 32s linear infinite;
-}
-
-/* ---------- Entrance animations (pure CSS: content is visible without JS) ---------- */
+/* ---------- Entrance animations (pure CSS, visible even without JS) ---------- */
 @keyframes rise {
-  from { opacity: 0; transform: translateY(24px); }
+  from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: none; }
 }
+@keyframes snap-in {
+  from { opacity: 0; transform: scale(1.04); }
+  to { opacity: 1; transform: none; }
+}
+/* A stud "clicks" into place */
+@keyframes stud-pop {
+  0% { opacity: 0; transform: translateY(-10px) scale(0.4); }
+  60% { opacity: 1; transform: translateY(2px) scale(1.08); }
+  100% { opacity: 1; transform: none; }
+}
+
 .anim-rise {
-  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
+}
+.anim-snap {
+  animation: snap-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
+}
+.anim-stud {
+  animation: stud-pop 0.6s cubic-bezier(0.34, 1.4, 0.64, 1) var(--delay, 0s) both;
 }
 
 /* Scroll-linked reveal where supported; otherwise content is simply visible. */
@@ -99,7 +97,7 @@
   .reveal {
     animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-timeline: view();
-    animation-range: entry 0% entry 55%;
+    animation-range: entry 0% entry 45%;
   }
 }
 

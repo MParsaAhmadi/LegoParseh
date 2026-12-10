@@ -14,18 +14,13 @@ export function AddToCart({ disabled }: { disabled?: boolean }) {
   const label = disabled ? "ناموجود" : added ? "✓ به سبد اضافه شد" : "افزودن به سبد خرید";
 
   return (
-    <button
-      type="button"
-      className="btn-lego btn-yellow w-full sm:w-auto"
-      disabled={disabled}
-      onClick={handleClick}
-    >
+    <button type="button" className="btn w-full sm:w-auto" disabled={disabled} onClick={handleClick}>
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={label}
-          initial={{ y: 12, opacity: 0 }}
+          initial={{ y: 10, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          exit={{ y: -12, opacity: 0 }}
+          exit={{ y: -10, opacity: 0 }}
           transition={{ duration: 0.2 }}
         >
           {label}
