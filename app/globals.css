@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn Variable", Vazirmatn, system-ui, sans-serif;
+  --color-lego-red: #e3000b;
+  --color-lego-yellow: #ffd500;
+  --color-lego-blue: #006cb7;
+  --color-lego-green: #00963f;
+  --color-lego-orange: #ff8c1a;
+  --color-lego-ink: #1b1b1f;
+  --color-lego-paper: #f6f3ec;
+}
+
+@layer base {
+  body {
+    @apply bg-lego-paper text-lego-ink antialiased;
+  }
+}
+
+/* Background with subtle LEGO studs */
+.stud-bg {
+  background-color: var(--color-lego-paper);
+  background-image: radial-gradient(circle, rgba(27, 27, 31, 0.09) 3px, transparent 4px);
+  background-size: 28px 28px;
+}
+
+/* Chunky 3D "press me" buttons */
+.btn-lego {
+  --btn-bg: #e3000b;
+  --btn-fg: #ffffff;
+  --btn-edge: #9a0008;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 1rem;
+  padding: 0.85rem 1.6rem;
+  font-weight: 800;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  box-shadow: 0 6px 0 0 var(--btn-edge);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  cursor: pointer;
+}
+.btn-lego:hover {
+  transform: translateY(2px);
+  box-shadow: 0 4px 0 0 var(--btn-edge);
+}
+.btn-lego:active {
+  transform: translateY(6px);
+  box-shadow: 0 0 0 0 var(--btn-edge);
+}
+.btn-lego:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.btn-yellow {
+  --btn-bg: #ffd500;
+  --btn-fg: #1b1b1f;
+  --btn-edge: #b89400;
+}
+.btn-ghost {
+  --btn-bg: #ffffff;
+  --btn-fg: #1b1b1f;
+  --btn-edge: #d6d1c4;
+}
