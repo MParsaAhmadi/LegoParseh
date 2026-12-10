@@ -64,3 +64,56 @@
   --btn-fg: #1b1b1f;
   --btn-edge: #d6d1c4;
 }
+
+/* ---------- Entrance animations (pure CSS: content is visible without JS) ---------- */
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes drop {
+  0% { opacity: 0; transform: translateY(-340px) rotate(var(--tilt, 0deg)); }
+  60% { opacity: 1; transform: translateY(6px) rotate(0deg); }
+  80% { transform: translateY(-3px); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.anim-rise {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
+}
+
+.anim-drop {
+  animation: drop 1s cubic-bezier(0.3, 0.6, 0.4, 1) var(--delay, 0s) both;
+}
+
+.anim-float {
+  animation: float 4s ease-in-out 2.5s infinite;
+}
+
+/* Scroll-linked reveal where supported; otherwise content is simply visible. */
+.reveal {
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
+}
+
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
